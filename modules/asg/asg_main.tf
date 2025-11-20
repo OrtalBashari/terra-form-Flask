@@ -3,6 +3,9 @@ resource "aws_launch_template" "template_asg" {
     image_id = var.ami_id
     instance_type = var.instance_type
     vpc_security_group_ids = [var.asg_sg_id]
+    iam_instance_profile {
+      name = var.iam_instance_profile
+    }
 
     key_name = aws_key_pair.terra_key.key_name
     
@@ -34,13 +37,16 @@ resource "aws_autoscaling_group" "ec2_asg" {
     desired_capacity = 2
     min_size = 1
     max_size = 3
+    
 
     vpc_zone_identifier = var.subnet_ids
-    target_group_arns = [var.target_group_arn] 
+    target_group_arns = [var.target_group_arn]
+
 
     launch_template {
       id = aws_launch_template.template_asg.id
       version = aws_launch_template.template_asg.latest_version
+      
     }
 
 

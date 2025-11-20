@@ -11,3 +11,8 @@ variable "instance_type" {
 variable "asg_sg_id" {}
 variable "subnet_ids" {}
 variable "target_group_arn" {}
+
+variable "iam_instance_profile" {
+  description = "The IAM instance profile for the EC2 instances"
+  type        = string
+}

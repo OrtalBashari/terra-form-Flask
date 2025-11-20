@@ -33,6 +33,12 @@ module "asg" {
   project_name = "terraform-project"
   ami_id = "ami-05b1f2b5642f2ad75"
   instance_type = "t2.micro"
+  iam_instance_profile = module.iam.instance_profile_name
+
 
   
+}
+
+module "iam" {
+  source = "./modules/iam"
 }
