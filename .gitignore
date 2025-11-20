@@ -1,0 +1,9 @@
+# Terraform Files
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.backup
+
+# Executables and Logs
+*.exe
+*.log
